@@ -6,12 +6,28 @@ return {
       require("mason").setup()
     end,
   },
+  -- {
+  --   "williamboman/mason-lspconfig.nvim",
+  --   lazy = false,
+  --   opts = {
+  --     -- ensure_installedc = { "pyright", "ruff", "r_language_server", "marksman" },
+  --     -- auto_install = true,
+  --     ensure_installed = { "pyright", "ruff", "r_language_server", "marksman" },
+  --     automatic_installation = true,
+  --   },
+  -- },
   {
     "williamboman/mason-lspconfig.nvim",
     lazy = false,
     opts = {
-      ensure_installedc = { "pyright", "ruff", "r_language_server", "marksman" },
-      auto_install = true,
+      ensure_installed = { "pyright", "ruff", "r_language_server", "marksman" },
+      automatic_installation = true,
+      handlers = {
+        function(server_name)
+          require("lspconfig")[server_name].setup({})
+        end,
+        ["lua_ls"] = function() end, -- DESATIVA lua automático
+      },
     },
   },
   {
@@ -53,8 +69,53 @@ return {
       lspconfig.marksman.setup({
         capabilities = capabilities
       })
+
+      -- lspconfig.lua_ls.setup({
+      --   -- capabilities = capabilities
+      --   cmd = { "lua-language-server" },
+      -- })
+
+
+      -- local mason_bin = vim.fn.stdpath("data") .. "/mason/bin/lua-language-server"
+      --
+      -- lspconfig.lua_ls.setup({
+      --   cmd = { mason_bin },
+      --   capabilities = capabilities,
+      --   settings = {
+      --     Lua = {
+      --       diagnostics = {
+      --         globals = { "vim" },
+      --       },
+      --       workspace = {
+      --         checkThirdParty = false,
+      --       },
+      --       telemetry = {
+      --         enable = false,
+      --       },
+      --     },
+      --   },
+      -- })
+
+      local lspconfig = require("lspconfig")
+      local capabilities = require('cmp_nvim_lsp').default_capabilities()
+      local mason_bin = vim.fn.stdpath("data") .. "/mason/bin/lua-language-server"
+
       lspconfig.lua_ls.setup({
-        capabilities = capabilities
+        cmd = { mason_bin },
+        capabilities = capabilities,
+        settings = {
+          Lua = {
+            diagnostics = {
+              globals = { "vim" },
+            },
+            workspace = {
+              checkThirdParty = false,
+            },
+            telemetry = {
+              enable = false,
+            },
+          },
+        },
       })
 
       vim.diagnostic.config({

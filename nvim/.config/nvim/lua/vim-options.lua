@@ -34,3 +34,10 @@ vim.keymap.set('n', '<leader>h', ':nohlsearch<CR>', { desc = "Disable the effect
 
 -- R shortcuts
 vim.keymap.set('i', '<A-->', '<-', {silent = true})
+
+-- Terminal mode: exiting Normal Mode with ESC
+vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]])
+vim.keymap.set('t', '<Esc><Esc>', '<Esc>')
+
+vim.keymap.set('n', '<leader>t', ':belowright 10split | terminal<CR>')
+
