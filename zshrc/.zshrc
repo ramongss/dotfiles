@@ -107,3 +107,5 @@ source $ZSH/oh-my-zsh.sh
 alias vi=nvim
 export EDITOR="nvim"
 export TERMINAL="kitty"
+
+export PATH="$HOME/.local/bin:$PATH"
